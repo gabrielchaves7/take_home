@@ -14,11 +14,11 @@ class UrlShortenerCubit extends Cubit<UrlShortenerState> {
 
   Future<void> createAlias({required String url}) async {
     try {
-      emit(const UrlShortenerState.loading());
+      emit(state.loading());
       final urlShortener = await _repository.createAlias(url: url);
       emit(state.success(urlShortener));
     } on Exception {
-      emit(const UrlShortenerState.failure());
+      emit(state.failure());
     }
   }
 }

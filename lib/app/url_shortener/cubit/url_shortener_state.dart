@@ -10,11 +10,19 @@ final class UrlShortenerState extends Equatable {
 
   const UrlShortenerState.none() : this._(status: UrlShortenerStatus.none);
 
-  const UrlShortenerState.loading()
-    : this._(status: UrlShortenerStatus.loading);
+  UrlShortenerState loading() {
+    return UrlShortenerState._(
+      status: UrlShortenerStatus.loading,
+      items: items,
+    );
+  }
 
-  const UrlShortenerState.failure()
-    : this._(status: UrlShortenerStatus.failure);
+    UrlShortenerState failure() {
+    return UrlShortenerState._(
+      status: UrlShortenerStatus.failure,
+      items: items,
+    );
+  }
 
   UrlShortenerState success(UrlShortener item) {
     return UrlShortenerState._(
