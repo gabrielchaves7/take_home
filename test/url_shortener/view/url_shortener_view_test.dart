@@ -11,8 +11,8 @@ import 'package:take_home/app/url_shortener/models/links.dart';
 import 'package:take_home/app/url_shortener/models/url_shortener.dart';
 import 'package:take_home/app/url_shortener/view/url_shortener_page.dart';
 
-import '../helpers/helpers.dart';
-import 'mocks.dart';
+import '../../helpers/helpers.dart';
+import '../mocks.dart';
 
 void main() {
   Widget widget(UrlShortenerCubit cubit) {
