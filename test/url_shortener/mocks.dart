@@ -6,7 +6,8 @@ import 'package:take_home/app/url_shortener/repository/url_shortener_repository.
 
 class MockApiClient extends Mock implements ApiClient {}
 
-class MockUrlShortenerRepository extends Mock implements UrlShortenerRepository {}
+class MockUrlShortenerRepository extends Mock
+    implements UrlShortenerRepository {}
 
 class MockUrlShortenerCubit extends MockCubit<UrlShortenerState>
     implements UrlShortenerCubit {}

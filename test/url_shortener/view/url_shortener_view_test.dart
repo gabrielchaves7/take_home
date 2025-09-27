@@ -17,7 +17,7 @@ import '../mocks.dart';
 void main() {
   Widget widget(UrlShortenerCubit cubit) {
     return BlocProvider(
-      create: (__) => cubit,
+      create: (_) => cubit,
       child: const UrlShortenerView(),
     );
   }

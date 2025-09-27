@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:take_home/app/design_system/take_home_icon_button.dart';
+import 'package:take_home/app/design_system/take_home_text_field.dart';
 import 'package:take_home/app/styles.dart';
 import 'package:take_home/app/url_shortener/api_client.dart';
 import 'package:take_home/app/url_shortener/repository/url_shortener_repository.dart';
@@ -68,33 +70,27 @@ class _UrlShortenerViewState extends State<UrlShortenerView> {
               child: Row(
                 children: [
                   Expanded(
-                    child: TextField(
+                    child: TakeHomeTextField(
                       controller: textEditingController,
                     ),
                   ),
 
-                  ElevatedButton(
-                    onPressed: () {
-                      context.read<UrlShortenerCubit>().createAlias(
-                        url: textEditingController.text,
-                      );
-                    },
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8),
                     child: Builder(
                       builder: (context) {
                         final status = context.select(
                           (UrlShortenerCubit cubit) => cubit.state.status,
                         );
 
-                        return status == UrlShortenerStatus.loading
-                            ? const SizedBox(
-                                height: 16,
-                                width: 16,
-                                child: CircularProgressIndicator(),
-                              )
-                            : const Icon(
-                                Icons.send,
-                                size: 16,
-                              );
+                        return TakeHomeIconButton(
+                          onTap: () {
+                            context.read<UrlShortenerCubit>().createAlias(
+                              url: textEditingController.text,
+                            );
+                          },
+                          isLoading: status == UrlShortenerStatus.loading,
+                        );
                       },
                     ),
                   ),
