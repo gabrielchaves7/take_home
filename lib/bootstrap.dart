@@ -4,8 +4,6 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:take_home/app/url_shortener/api_client.dart';
-import 'package:take_home/app/url_shortener/repository/url_shortener_repository.dart';
 
 class AppBlocObserver extends BlocObserver {
   const AppBlocObserver();
@@ -30,19 +28,5 @@ Future<void> bootstrap(Widget widget) async {
 
   Bloc.observer = const AppBlocObserver();
 
-  runApp(
-    MultiRepositoryProvider(
-      providers: [
-        RepositoryProvider<ApiClient>(
-          create: (BuildContext context) => ApiClient(),
-        ),
-        RepositoryProvider<UrlShortenerRepository>(
-          create: (BuildContext context) => UrlShortenerRepository(
-            apiClient: context.read(),
-          ),
-        ),
-      ],
-      child: widget,
-    ),
-  );
+  runApp(widget);
 }

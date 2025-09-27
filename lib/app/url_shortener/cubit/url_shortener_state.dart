@@ -3,29 +3,29 @@ part of 'url_shortener_cubit.dart';
 enum UrlShortenerStatus { none, loading, success, failure }
 
 final class UrlShortenerState extends Equatable {
-  const UrlShortenerState._({
+  const UrlShortenerState({
     this.status = UrlShortenerStatus.none,
     this.items = const <UrlShortener>[],
   });
 
-  const UrlShortenerState.none() : this._(status: UrlShortenerStatus.none);
+  const UrlShortenerState.none() : this(status: UrlShortenerStatus.none);
 
   UrlShortenerState loading() {
-    return UrlShortenerState._(
+    return UrlShortenerState(
       status: UrlShortenerStatus.loading,
       items: items,
     );
   }
 
     UrlShortenerState failure() {
-    return UrlShortenerState._(
+    return UrlShortenerState(
       status: UrlShortenerStatus.failure,
       items: items,
     );
   }
 
   UrlShortenerState success(UrlShortener item) {
-    return UrlShortenerState._(
+    return UrlShortenerState(
       status: UrlShortenerStatus.success,
       items: [...items, item],
     );

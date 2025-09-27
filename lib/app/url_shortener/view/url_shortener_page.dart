@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:take_home/app/styles.dart';
+import 'package:take_home/app/url_shortener/api_client.dart';
 import 'package:take_home/app/url_shortener/repository/url_shortener_repository.dart';
 import 'package:take_home/app/url_shortener/url_shortener_export.dart';
 import 'package:take_home/l10n/l10n.dart';
@@ -10,11 +11,23 @@ class UrlShortenerPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (__) => UrlShortenerCubit(
-        repository: __.read<UrlShortenerRepository>(),
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<ApiClient>(
+          create: (BuildContext context) => ApiClient(),
+        ),
+        RepositoryProvider<UrlShortenerRepository>(
+          create: (BuildContext context) => UrlShortenerRepository(
+            apiClient: context.read(),
+          ),
+        ),
+      ],
+      child: BlocProvider(
+        create: (__) => UrlShortenerCubit(
+          repository: __.read<UrlShortenerRepository>(),
+        ),
+        child: const UrlShortenerView(),
       ),
-      child: const UrlShortenerView(),
     );
   }
 }
