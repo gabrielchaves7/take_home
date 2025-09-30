@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:take_home/app/design_system/take_home_button.dart';
 import 'package:take_home/app/design_system/take_home_icon_button.dart';
 import 'package:take_home/app/design_system/take_home_text_field.dart';
 import 'package:take_home/app/styles.dart';
 import 'package:take_home/app/url_shortener/api_client.dart';
 import 'package:take_home/app/url_shortener/repository/url_shortener_repository.dart';
 import 'package:take_home/app/url_shortener/url_shortener_export.dart';
-import 'package:take_home/app/url_shortener/view/url_shortener_recent_page.dart';
+import 'package:take_home/app/url_shortener/view/url_shortener_button.dart';
+import 'package:take_home/app/url_shortener/view/url_shortener_item_widget.dart';
 import 'package:take_home/l10n/l10n.dart';
 
 class UrlShortenerPage extends StatelessWidget {
@@ -130,18 +130,8 @@ class UrlShortenerItems extends StatelessWidget {
     if (items.isNotEmpty) {
       final lastItem = items.first;
       return SliverToBoxAdapter(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Self: ${lastItem.links.self}',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            Text(
-              'Short: ${lastItem.links.short}',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
+        child: UrlShortenerItemWidget(
+          item: lastItem,
         ),
       );
     }
@@ -150,33 +140,6 @@ class UrlShortenerItems extends StatelessWidget {
       child: Text(
         'No items yet',
         style: Theme.of(context).textTheme.bodyMedium,
-      ),
-    );
-  }
-}
-
-class UrlShortenerButton extends StatelessWidget {
-  const UrlShortenerButton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverToBoxAdapter(
-      child: TakeHomeButton(
-        key: const Key('RecentlyUrlsButton'),
-        isDisabled: context
-            .select(
-              (UrlShortenerCubit cubit) => cubit.state.items,
-            )
-            .isEmpty,
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (context) => UrlShortenerRecentPage(),
-            ),
-          );
-        },
-        label: 'Recently shortened urls',
       ),
     );
   }
