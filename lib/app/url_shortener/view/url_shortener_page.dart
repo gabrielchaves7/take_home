@@ -139,6 +139,11 @@ class UrlShortenerItems extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
 
+            TakeHomeButton(
+              key: const Key('RecentlyUrlsButton'),
+              onTap: () {},
+              label: 'Recently shortened urls',
+            ),
           ],
         ),
       );

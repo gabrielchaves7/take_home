@@ -4,7 +4,7 @@
     "@urlShortenerAppBarTitle": {
         "description": "Text shown in the AppBar of the Take Home Page"
     },
-    "urlShortenerTitle": "Recently shortened urls",
+    "urlShortenerTitle": "Last shortened url",
     "@urlShortenerAppBarTitle": {
         "description": "Text shown in the Url shortener page"
     }

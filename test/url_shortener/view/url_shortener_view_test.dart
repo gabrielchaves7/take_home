@@ -146,5 +146,51 @@ void main() {
 
       verify(() => cubit.createAlias(url: 'https://www.google.com')).called(1);
     });
+
+    testWidgets('Should display recently urls buttons when list is not empty', (
+      tester,
+    ) async {
+      final cubit = MockUrlShortenerCubit();
+      whenListen(
+        cubit,
+        Stream.fromIterable(<UrlShortenerState>[
+          UrlShortenerState(
+            items: const [
+              UrlShortener(
+                alias: 'aliasA',
+                links: Links(self: 'selfA', short: 'shortA'),
+              ),
+            ],
+            status: UrlShortenerStatus.success,
+          ),
+        ]),
+        initialState: UrlShortenerState.none(),
+      );
+
+      await tester.pumpApp(widget(cubit));
+      await tester.pump();
+
+      expect(find.byKey(Key('RecentlyUrlsButton')), findsOneWidget);
+    });
+
+    testWidgets('Should display recently urls buttons when list is empty', (
+      tester,
+    ) async {
+      final cubit = MockUrlShortenerCubit();
+      whenListen(
+        cubit,
+        Stream.fromIterable(<UrlShortenerState>[
+          UrlShortenerState(
+            status: UrlShortenerStatus.success,
+          ),
+        ]),
+        initialState: UrlShortenerState.none(),
+      );
+
+      await tester.pumpApp(widget(cubit));
+      await tester.pump();
+
+      expect(find.byKey(Key('RecentlyUrlsButton')), findsNothing);
+    });
   });
 }
