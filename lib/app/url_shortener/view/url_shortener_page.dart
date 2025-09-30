@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:take_home/app/design_system/take_home_button.dart';
 import 'package:take_home/app/design_system/take_home_icon_button.dart';
 import 'package:take_home/app/design_system/take_home_text_field.dart';
 import 'package:take_home/app/styles.dart';
@@ -124,26 +125,22 @@ class UrlShortenerItems extends StatelessWidget {
     );
 
     if (items.isNotEmpty) {
-      return SliverList.builder(
-        itemCount: items.length,
-        itemBuilder: (context, index) {
-          final item = items[index];
-          final isLast = index == items.length - 1;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Self: ${item.links.self}',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              Text(
-                'Short: ${item.links.short}',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              if (!isLast) const Divider(),
-            ],
-          );
-        },
+      final lastItem = items.first;
+      return SliverToBoxAdapter(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Self: ${lastItem.links.self}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            Text(
+              'Short: ${lastItem.links.short}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+
+          ],
+        ),
       );
     }
 

@@ -58,8 +58,8 @@ void main() {
       );
 
       await tester.pumpApp(widget(cubit));
-      expect(find.text('Recently shortened urls'), findsOneWidget);
-      expect(find.text('No items yet'), findsOneWidget);
+      expect(find.text('Last shortened url'), findsOneWidget);
+      expect(find.text('No item yet'), findsOneWidget);
     });
 
     testWidgets('Should display loading', (
@@ -83,7 +83,7 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
-    testWidgets('Should display cards', (
+    testWidgets('Should display only last card', (
       tester,
     ) async {
       final cubit = MockUrlShortenerCubit();
@@ -112,8 +112,6 @@ void main() {
 
       expect(find.text('Self: selfA'), findsOneWidget);
       expect(find.text('Short: shortA'), findsOneWidget);
-      expect(find.text('Self: selfB'), findsOneWidget);
-      expect(find.text('Short: shortB'), findsOneWidget);
     });
 
     testWidgets('Should call create alias with right params', (
