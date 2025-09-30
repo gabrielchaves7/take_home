@@ -7,6 +7,7 @@ import 'package:take_home/app/styles.dart';
 import 'package:take_home/app/url_shortener/api_client.dart';
 import 'package:take_home/app/url_shortener/repository/url_shortener_repository.dart';
 import 'package:take_home/app/url_shortener/url_shortener_export.dart';
+import 'package:take_home/app/url_shortener/view/url_shortener_recent_page.dart';
 import 'package:take_home/l10n/l10n.dart';
 
 class UrlShortenerPage extends StatelessWidget {
@@ -85,6 +86,7 @@ class _UrlShortenerViewState extends State<UrlShortenerView> {
                         );
 
                         return TakeHomeIconButton(
+                          key: const Key('TakeHomeIconButton'),
                           onTap: () {
                             context.read<UrlShortenerCubit>().createAlias(
                               url: textEditingController.text,
@@ -108,6 +110,7 @@ class _UrlShortenerViewState extends State<UrlShortenerView> {
               ),
             ),
             const UrlShortenerItems(),
+            const UrlShortenerButton(),
           ],
         ),
       ),
@@ -138,12 +141,6 @@ class UrlShortenerItems extends StatelessWidget {
               'Short: ${lastItem.links.short}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
-
-            TakeHomeButton(
-              key: const Key('RecentlyUrlsButton'),
-              onTap: () {},
-              label: 'Recently shortened urls',
-            ),
           ],
         ),
       );
@@ -153,6 +150,33 @@ class UrlShortenerItems extends StatelessWidget {
       child: Text(
         'No items yet',
         style: Theme.of(context).textTheme.bodyMedium,
+      ),
+    );
+  }
+}
+
+class UrlShortenerButton extends StatelessWidget {
+  const UrlShortenerButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverToBoxAdapter(
+      child: TakeHomeButton(
+        key: const Key('RecentlyUrlsButton'),
+        isDisabled: context
+            .select(
+              (UrlShortenerCubit cubit) => cubit.state.items,
+            )
+            .isEmpty,
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (context) => UrlShortenerRecentPage(),
+            ),
+          );
+        },
+        label: 'Recently shortened urls',
       ),
     );
   }

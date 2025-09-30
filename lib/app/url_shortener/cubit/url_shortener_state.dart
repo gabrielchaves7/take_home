@@ -17,7 +17,7 @@ final class UrlShortenerState extends Equatable {
     );
   }
 
-    UrlShortenerState failure() {
+  UrlShortenerState failure() {
     return UrlShortenerState(
       status: UrlShortenerStatus.failure,
       items: items,

@@ -10,6 +10,7 @@ import 'package:take_home/app/url_shortener/cubit/url_shortener_cubit.dart';
 import 'package:take_home/app/url_shortener/models/links.dart';
 import 'package:take_home/app/url_shortener/models/url_shortener.dart';
 import 'package:take_home/app/url_shortener/view/url_shortener_page.dart';
+import 'package:take_home/app/url_shortener/view/url_shortener_recent_page.dart';
 
 import '../../helpers/helpers.dart';
 import '../mocks.dart';
@@ -46,7 +47,7 @@ void main() {
 
       await tester.pumpApp(widget(cubit));
       expect(find.byType(TextField), findsOneWidget);
-      expect(find.byType(ElevatedButton), findsOneWidget);
+      expect(find.byKey(Key('TakeHomeIconButton')), findsOneWidget);
     });
 
     testWidgets('Should render Url Shortener Page Empty State', (tester) async {
@@ -59,7 +60,7 @@ void main() {
 
       await tester.pumpApp(widget(cubit));
       expect(find.text('Last shortened url'), findsOneWidget);
-      expect(find.text('No item yet'), findsOneWidget);
+      expect(find.text('No items yet'), findsOneWidget);
     });
 
     testWidgets('Should display loading', (
@@ -142,7 +143,7 @@ void main() {
 
       await tester.pumpApp(widget(cubit));
       await tester.enterText(find.byType(TextField), 'https://www.google.com');
-      await tester.tap(find.byType(ElevatedButton));
+      await tester.tap(find.byKey(Key('TakeHomeIconButton')));
 
       verify(() => cubit.createAlias(url: 'https://www.google.com')).called(1);
     });
@@ -173,24 +174,63 @@ void main() {
       expect(find.byKey(Key('RecentlyUrlsButton')), findsOneWidget);
     });
 
-    testWidgets('Should display recently urls buttons when list is empty', (
-      tester,
-    ) async {
-      final cubit = MockUrlShortenerCubit();
-      whenListen(
-        cubit,
-        Stream.fromIterable(<UrlShortenerState>[
-          UrlShortenerState(
-            status: UrlShortenerStatus.success,
-          ),
-        ]),
-        initialState: UrlShortenerState.none(),
-      );
+    testWidgets(
+      'Should open UrlShortenerRecentPage',
+      (
+        tester,
+      ) async {
+        final cubit = MockUrlShortenerCubit();
+        whenListen(
+          cubit,
+          Stream.fromIterable(<UrlShortenerState>[
+            UrlShortenerState(
+              items: const [
+                UrlShortener(
+                  alias: 'aliasA',
+                  links: Links(self: 'selfA', short: 'shortA'),
+                ),
+              ],
+              status: UrlShortenerStatus.success,
+            ),
+          ]),
+          initialState: UrlShortenerState.none(),
+        );
 
-      await tester.pumpApp(widget(cubit));
-      await tester.pump();
+        await tester.pumpApp(widget(cubit));
+        await tester.pump();
 
-      expect(find.byKey(Key('RecentlyUrlsButton')), findsNothing);
-    });
+        expect(find.byType(UrlShortenerRecentPage), findsNothing);
+
+        await tester.tap(find.byKey(Key('RecentlyUrlsButton')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(UrlShortenerRecentPage), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Should not open UrlShortenerRecentPage when items is empty',
+      (
+        tester,
+      ) async {
+        final cubit = MockUrlShortenerCubit();
+        whenListen(
+          cubit,
+          Stream.fromIterable(<UrlShortenerState>[
+            UrlShortenerState(),
+          ]),
+          initialState: UrlShortenerState.none(),
+        );
+
+        await tester.pumpApp(widget(cubit));
+        await tester.pump();
+
+        expect(find.byType(UrlShortenerRecentPage), findsNothing);
+        await tester.tap(find.byKey(Key('RecentlyUrlsButton')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(UrlShortenerRecentPage), findsNothing);
+      },
+    );
   });
 }
