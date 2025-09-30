@@ -128,10 +128,11 @@ class UrlShortenerItems extends StatelessWidget {
     );
 
     if (items.isNotEmpty) {
-      final lastItem = items.first;
       return SliverToBoxAdapter(
         child: UrlShortenerItemWidget(
-          item: lastItem,
+          item: context.select(
+            (UrlShortenerCubit cubit) => cubit.state.lastItem,
+          ),
         ),
       );
     }

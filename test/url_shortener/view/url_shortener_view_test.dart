@@ -111,8 +111,8 @@ void main() {
       await tester.pumpApp(widget(cubit));
       await tester.pump();
 
-      expect(find.text('Self: selfA'), findsOneWidget);
-      expect(find.text('Short: shortA'), findsOneWidget);
+      expect(find.text('Self: selfB'), findsOneWidget);
+      expect(find.text('Short: shortB'), findsOneWidget);
     });
 
     testWidgets('Should call create alias with right params', (

@@ -9,20 +9,19 @@ class UrlShortenerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final items = context.select(
+      (UrlShortenerCubit cubit) => cubit.state.items,
+    );
     return SliverToBoxAdapter(
       child: TakeHomeButton(
         key: const Key('RecentlyUrlsButton'),
-        isDisabled: context
-            .select(
-              (UrlShortenerCubit cubit) => cubit.state.items,
-            )
-            .isEmpty,
+        isDisabled: items.isEmpty,
         onTap: () {
           Navigator.push(
             context,
             MaterialPageRoute<void>(
               builder: (context) => UrlShortenerRecentPage(
-                items: [],
+                items: items,
               ),
             ),
           );

@@ -31,6 +31,8 @@ final class UrlShortenerState extends Equatable {
     );
   }
 
+  UrlShortener get lastItem => items.last;
+
   final UrlShortenerStatus status;
   final List<UrlShortener> items;
 
