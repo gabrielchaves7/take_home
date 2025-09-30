@@ -10,6 +10,7 @@ class UrlShortenerRecentPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(),
       body: ListView.builder(
         itemCount: items.length,
         itemBuilder: (context, index) {
